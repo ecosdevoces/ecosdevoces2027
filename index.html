@@ -851,7 +851,7 @@ const galaNames=['Gala 0','Gala 1','Gala 2','Gala 3','Gala 4','Gala 5','Gala 6',
 let selectedGala=0;
 function renderGrades(){
  gradesTabs.innerHTML=galaNames.map((name,i)=>`<button type="button" class="week-btn ${i===selectedGala?'active':''}" data-gala="${i}" aria-pressed="${i===selectedGala}">${name}</button>`).join('');
- gradesContent.innerHTML=`<div class="public-table-wrap"><table class="public-table"><thead><tr><th>Participante</th><th>Técnica vocal</th><th>Interpretación vocal</th><th>Interpretación visual</th><th>Originalidad</th><th>Total</th><th>Puntos</th></tr></thead><tbody><tr><td colspan="7">${galaNames[selectedGala]}: calificaciones pendientes de publicación oficial.</td></tr></tbody></table></div><div class="public-empty"><span class="empty-icon">🕒</span><div><strong>Sin calificaciones publicadas</strong><br>La tabla se rellenará cuando la organización valide y publique los resultados de ${galaNames[selectedGala]}.</div></div>`;
+ gradesContent.innerHTML=`<div class="public-table-wrap"><table class="public-table"><thead><tr><th>Participante</th><th>Técnica vocal</th><th>Interpretación vocal</th><th>Interpretación visual</th><th>Realización del vídeo</th><th>Total</th><th>Puntos</th></tr></thead><tbody><tr><td colspan="7">${galaNames[selectedGala]}: calificaciones pendientes de publicación oficial.</td></tr></tbody></table></div><div class="public-empty"><span class="empty-icon">🕒</span><div><strong>Sin calificaciones publicadas</strong><br>La tabla se rellenará cuando la organización valide y publique los resultados de ${galaNames[selectedGala]}.</div></div>`;
  gradesTabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selectedGala=Number(b.dataset.gala);renderGrades();}));
 }
 renderGrades();
