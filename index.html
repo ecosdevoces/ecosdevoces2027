@@ -494,6 +494,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 34px;color:var(--muted);f
 .official-player-more summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .official-player-more-content{margin-top:16px}
 @media(max-width:600px){.profile-official-photo{width:min(100%,240px)!important;height:auto!important;justify-self:center}}
+
+/* Efecto editorial de descubrimiento: solo para la última concursante anunciada. */
+.person[data-reveal="latest"]{position:relative;isolation:isolate}
+.contestant-discovery{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#583a8a 0%,#221535 45%,#0b0d1f 85%);border-radius:inherit;pointer-events:none;transition:opacity .85s ease,clip-path 1s cubic-bezier(.22,1,.36,1),filter .9s ease;clip-path:inset(0 0 0 0);color:#fff}
+.contestant-discovery:before,.contestant-discovery:after{content:"";position:absolute;inset:-40%;pointer-events:none}
+.contestant-discovery:before{background:conic-gradient(from 25deg,transparent 0 20%,rgba(108,233,220,.2) 28%,transparent 34% 55%,rgba(255,157,206,.3) 63%,transparent 72%);animation:discovery-rotate 10s linear infinite}
+.contestant-discovery:after{inset:10%;border:1px solid rgba(255,255,255,.21);border-radius:40% 40% 45% 45%;box-shadow:0 0 0 13px rgba(255,255,255,.035),0 0 0 36px rgba(255,255,255,.02);transform:rotate(-15deg)}
+.discovery-content{z-index:1;position:relative;display:flex;align-items:center;flex-direction:column;gap:12px;filter:drop-shadow(0 4px 20px #000a)}
+.discovery-content strong{font-size:clamp(1rem,2.1vw,1.35rem);line-height:1.15;letter-spacing:-.03em}
+.discovery-content>span:not(.discovery-star):not(.discovery-action){color:#e1d7f4;font-size:.83rem;line-height:1.4;max-width:180px}
+.discovery-star{font-size:2.2rem;color:#ffe0f4;text-shadow:0 0 25px #ff9dce;animation:discovery-sparkle 2.8s ease-in-out infinite}
+.discovery-action{margin-top:7px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.12);font-size:.77rem;font-weight:850}
+.person[data-reveal="latest"]:not(.is-revealed):hover .discovery-action{background:rgba(255,255,255,.22)}
+.person[data-reveal="latest"].is-revealed .contestant-discovery{opacity:0;clip-path:inset(0 0 0 100%);filter:blur(16px);visibility:hidden;transition:opacity .85s ease,clip-path 1s cubic-bezier(.22,1,.36,1),filter .9s ease,visibility 0s 1s}
+@keyframes discovery-rotate{to{transform:rotate(360deg)}}
+@keyframes discovery-sparkle{50%{transform:scale(1.17);opacity:.73}}
+@media(prefers-reduced-motion:reduce){.contestant-discovery,.person[data-reveal="latest"].is-revealed .contestant-discovery{transition:none;animation:none}.contestant-discovery:before,.discovery-star{animation:none}}
 </style></head>
 <body>
 <div class="topglow"></div>
@@ -538,12 +555,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 34px;color:var(--muted);f
 <div class="wrap">
 <div class="sectiontop"><div><div class="kicker">Las voces de 2027</div><h2>18 voces.<br/>18 historias por descubrir.</h2></div><p class="sectionintro">La primera voz oficial ya tiene nombre: Laura Gómez, ganadora del Ecopase. Descubre su historia y acompáñala en su camino por Ecos de Voces 2027. Las demás plazas se irán desvelando próximamente.</p></div>
 <div class="contestant-grid contestant-grid-18">
-<article aria-label="Abrir ficha oficial de Laura Gómez, ganadora del Ecopase" class="person contestant-official" data-player="1" role="button" tabindex="0">
+<article aria-label="Abrir ficha oficial de Laura Gómez, ganadora del Ecopase" class="person contestant-official" data-player="1" data-reveal="latest" role="button" tabindex="0">
 <div class="person-art contestant-revealed-art">
 <img src="assets/images/concursantes/laura.jpg" alt="Laura Gómez, primera concursante oficial de Ecos de Voces 2027" loading="lazy"/>
 <span class="contestant-winner-ribbon">★ Ganadora del Ecopase</span>
 </div>
 <div class="person-info"><h3>Laura Gómez</h3><p>26 años · Alicante</p><p class="contestant-official-sub">Primera concursante oficial · EDV2027</p><span class="contestant-view-profile">Conoce su historia ↗</span></div>
+<div class="contestant-discovery" aria-hidden="true"><div class="discovery-aura"></div><div class="discovery-content"><span class="discovery-star">✦</span><strong>Primera concursante</strong><span>Una nueva voz espera detrás del misterio</span><span class="discovery-action">Toca para descubrir <span aria-hidden="true">✦</span></span></div></div>
 </article>
 <article aria-label="Abrir ficha de Concursante 02, identidad aún no publicada" class="person contestant-shadow" data-player="2" role="button" tabindex="0">
 <div class="person-art shadow-art tone-2">
@@ -886,9 +904,30 @@ function closePlayer(){profileBackdrop.classList.remove('open');document.body.st
 profileBackdrop.querySelector('.modal-close').addEventListener('click',closePlayer);
 profileBackdrop.addEventListener('click',e=>{if(e.target===profileBackdrop)closePlayer();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer();});
+// Únicamente la última voz anunciada lleva el efecto de descubrimiento.
+// Al anunciar otra, mover data-reveal="latest" a su tarjeta y cambiar
+// el texto del velo; las fichas anteriores quedan abiertas con normalidad.
+// El almacenamiento registra qué descubrimientos ha visto cada visitante.
 document.querySelectorAll('.person[data-player]').forEach(card=>{
- card.addEventListener('click',()=>openPlayer(card.dataset.player));
- card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlayer(card.dataset.player);}});
+ const isLatest=card.dataset.reveal==='latest';
+ const storageKey='edv2027-discovered-player-'+card.dataset.player;
+ if(isLatest){
+  let seen=false;
+  try{seen=window.localStorage.getItem(storageKey)==='1';}catch(error){}
+  if(seen){card.classList.add('is-revealed');card.setAttribute('aria-label','Abrir ficha oficial de '+(card.querySelector('.person-info h3')?.textContent||'concursante'));}
+  else{card.setAttribute('aria-label','Descubrir nueva concursante oficial');}
+ }
+ function activateCard(){
+  if(isLatest&&!card.classList.contains('is-revealed')){
+   card.classList.add('is-revealed');
+   card.setAttribute('aria-label','Abrir ficha oficial de '+(card.querySelector('.person-info h3')?.textContent||'concursante'));
+   try{window.localStorage.setItem(storageKey,'1');}catch(error){}
+   return; // Primer toque: revelación. Toques posteriores: ficha habitual.
+  }
+  openPlayer(card.dataset.player);
+ }
+ card.addEventListener('click',activateCard);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activateCard();}});
 });
 
 // Publicación semanal: plantilla vacía y marcada como pendiente hasta que existan notas validadas.
