@@ -468,6 +468,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 34px;color:var(--muted);f
 .team-social-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .team-social-link svg{display:block;width:17px;height:17px;flex-shrink:0}
 .team-social-arrow{opacity:.7;font-size:.95rem}
+
+/* Primera concursante revelada: fotografía auténtica y distintivo Ecotalent */
+.contestant-official{border-color:rgba(255,157,206,.65);background:linear-gradient(155deg,#241a43,#121329);box-shadow:0 12px 35px rgba(255,157,206,.12)}
+.contestant-revealed-art{background:#151226!important;overflow:hidden}
+.contestant-revealed-art:before,.contestant-revealed-art:after{display:none!important}
+.contestant-revealed-art img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.contestant-winner-ribbon{position:absolute;z-index:3;bottom:10px;left:10px;right:10px;padding:7px 9px;border-radius:12px;background:rgba(22,12,43,.9);border:1px solid rgba(255,217,149,.6);color:#ffe7b5;font-size:.76rem;font-weight:900;text-align:center;backdrop-filter:blur(8px)}
+.contestant-official-sub{color:var(--pink)!important;font-size:.8rem!important;font-weight:800;margin-top:8px!important}
+.contestant-view-profile{display:inline-block;margin-top:12px;color:var(--cyan);font-size:.82rem;font-weight:850}
+.contestant-official:hover{transform:translateY(-3px);border-color:var(--pink)}
+.contestant-official:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.profile-official-photo{width:180px;height:228px;object-fit:cover;object-position:center 22%;border-radius:18px;border:1px solid rgba(255,157,206,.5)}
+.contestant-prize{background:rgba(255,217,149,.1);border-color:rgba(255,217,149,.55);color:#ffe7b5}
+.official-player-bio p{color:var(--muted);line-height:1.75;margin:0 0 15px}
+@media(max-width:600px){.profile-official-photo{width:100%;height:280px;object-fit:contain;background:#151226}.contestant-winner-ribbon{font-size:.67rem;padding:6px 5px}}
 </style></head>
 <body>
 <div class="topglow"></div>
@@ -510,15 +525,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 34px;color:var(--muted);f
 </section>
 <section class="contestants tab-panel" data-page-tab="concursantes" id="artistas">
 <div class="wrap">
-<div class="sectiontop"><div><div class="kicker">Las voces de 2027</div><h2>18 voces.<br/>18 historias por descubrir.</h2></div><p class="sectionintro">Ya estamos preparando el camino para conocer a los 18 concursantes de esta edición. Hasta su presentación oficial, sus identidades permanecerán en secreto. ¿Quiénes estarán detrás de cada voz?</p></div>
+<div class="sectiontop"><div><div class="kicker">Las voces de 2027</div><h2>18 voces.<br/>18 historias por descubrir.</h2></div><p class="sectionintro">La primera voz oficial ya tiene nombre: Laura Gómez, ganadora de Ecotalent. Descubre su historia y acompáñala en su camino por Ecos de Voces 2027. Las demás plazas se irán desvelando próximamente.</p></div>
 <div class="contestant-grid contestant-grid-18">
-<article aria-label="Abrir ficha de Concursante 01, identidad aún no publicada" class="person contestant-shadow" data-player="1" role="button" tabindex="0">
-<div class="person-art shadow-art tone-1">
+<article aria-label="Abrir ficha oficial de Laura Gómez, ganadora de Ecotalent" class="person contestant-official" data-player="1" role="button" tabindex="0">
+<div class="person-art contestant-revealed-art">
+<img src="assets/images/concursantes/laura.jpg" alt="Laura Gómez, primera concursante oficial de Ecos de Voces 2027" loading="lazy"/>
 <span class="person-label">PLAZA · 01</span>
-<span aria-hidden="true" class="silhouette"><i class="silhouette-head"></i><i class="silhouette-body"></i></span>
-<span aria-hidden="true" class="lock-mark">✦</span>
+<span class="contestant-winner-ribbon">★ Ganadora de Ecotalent</span>
 </div>
-<div class="person-info"><h3>Concursante 01</h3><p>Identidad reservada</p><p class="placeholder">Se revelará próximamente</p></div>
+<div class="person-info"><h3>Laura Gómez</h3><p>26 años · Alicante</p><p class="contestant-official-sub">Primera concursante oficial · EDV2027</p><span class="contestant-view-profile">Conoce su historia ↗</span></div>
 </article>
 <article aria-label="Abrir ficha de Concursante 02, identidad aún no publicada" class="person contestant-shadow" data-player="2" role="button" tabindex="0">
 <div class="person-art shadow-art tone-2">
@@ -829,6 +844,26 @@ const EDV_PLAYERS=Array.from({length:18},(_,i)=>({
  style:'Pendiente de publicación', origin:'Pendiente de publicación',
  history:[]
 }));
+EDV_PLAYERS[0]={
+ id:1,
+ name:'Laura Gómez',
+ origin:'Alicante',
+ age:26,
+ photo:'assets/images/concursantes/laura.jpg',
+ instagram:'https://www.instagram.com/laurita_gg__/',
+ instagramHandle:'@laurita_gg__',
+ prize:'Ganadora de Ecotalent',
+ style:'Pop, rock, baladas y música de los años 80 y 90',
+ bio:[
+  'Laura Gómez, de 26 años y residente en Alicante, llega a Ecos de Voces 2027 como la primera concursante oficial de la edición y ganadora de Ecotalent. Su incorporación abre una nueva etapa en la que quiere seguir descubriendo todo lo que su voz puede expresar.',
+  'Su camino en la formación vocal comenzó hace aproximadamente un año. Antes de empezar sus clases de canto, según cuenta ella misma, no había trabajado la proyección de su voz. Desde entonces ha dado pasos para conocer mejor su instrumento, ganar confianza y desarrollar nuevas herramientas de interpretación.',
+  'Su universo musical combina estilos y épocas muy diferentes. Se siente cómoda explorando el pop, el rock, las baladas y los sonidos de los años 80 y 90, además de la música electrónica. Entre sus referentes destaca Ariana Grande, y su repertorio recoge influencias de artistas y grupos como Adele, Bruno Mars, Keane, Lana Del Rey, Tears for Fears, The Police y Queen.',
+  'Interpreta canciones tanto en castellano como en inglés y muestra interés por trabajar las armonías, los coros y las segundas voces. Esa curiosidad por distintas formas de cantar refleja su intención de explorar posibilidades expresivas y descubrir nuevos registros musicales.',
+  'Laura ya ha participado en concursos y actuaciones, experiencias a las que ahora suma un reconocimiento especial: su victoria en Ecotalent. Con ese impulso inicia su recorrido en Ecos de Voces 2027, un espacio donde podrá afrontar nuevos retos, recibir acompañamiento artístico y compartir su pasión por la música con otras personas.',
+  'Más allá de una clasificación, esta nueva etapa supone una oportunidad para seguir aprendiendo, ampliar su versatilidad y construir una identidad interpretativa propia. Su historia demuestra que cada proceso artístico tiene su ritmo y que las ganas de crecer pueden convertirse en el punto de partida de algo importante.'
+ ],
+ history:[]
+};
 const profileBackdrop=document.createElement('div');
 profileBackdrop.className='modal-backdrop';
 profileBackdrop.id='playerModal';
@@ -838,6 +873,15 @@ const profileBody=profileBackdrop.querySelector('#profileBody');
 function openPlayer(id){
  const p=EDV_PLAYERS.find(x=>x.id===Number(id)); if(!p)return;
  const label=String(p.id).padStart(2,'0');
+ if(p.id===1){
+  const igIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.8" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  profileBody.innerHTML=`
+   <div class="profile-hero"><img class="profile-official-photo" src="${p.photo}" alt="Fotografía de Laura Gómez, concursante oficial de EDV2027"/><div><div class="kicker">Plaza 01 · Primera concursante oficial</div><h2 id="profileName" class="profile-title">${p.name}</h2><p class="profile-sub">26 años · Alicante · Ganadora de Ecotalent</p><div class="profile-badges"><span class="profile-badge contestant-prize">★ Ganadora de Ecotalent</span><span class="profile-badge">🎤 Pop, rock y baladas</span><span class="profile-badge">🌍 Castellano e inglés</span></div><div class="team-socials"><a class="team-social-link instagram" href="${p.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Laura Gómez">${igIcon}<span>${p.instagramHandle}</span><span class="team-social-arrow" aria-hidden="true">↗</span></a></div></div></div>
+   <div class="profile-section"><h3>Su historia artística</h3><div class="official-player-bio">${p.bio.map(paragraph=>`<p>${paragraph}</p>`).join('')}</div></div>
+   <div class="profile-section"><h3>Su universo musical</h3><div class="profile-badges"><span class="profile-badge">Pop</span><span class="profile-badge">Rock</span><span class="profile-badge">Baladas</span><span class="profile-badge">Años 80 y 90</span><span class="profile-badge">EDM</span><span class="profile-badge">Armonías y segundas voces</span></div></div>
+   <div class="profile-section"><h3>Evolución en las galas</h3><div class="public-table-wrap"><table class="profile-weekly"><thead><tr><th>Gala</th><th>Valoración</th><th>Puntos</th><th>Puesto</th></tr></thead><tbody><tr><td colspan="4">Pendiente de las primeras galas y de la publicación de los resultados oficiales.</td></tr></tbody></table></div></div>`;
+  profileBackdrop.classList.add('open');document.body.style.overflow='hidden';profileBackdrop.querySelector('.modal-close').focus();return;
+ }
  profileBody.innerHTML=`
  <div class="profile-hero"><div class="profile-silhouette" aria-hidden="true">◉</div><div><div class="kicker">Plaza ${label} · identidad reservada</div><h2 id="profileName" class="profile-title">${p.name}</h2><p class="profile-sub">Perfil provisional. La identidad y la fotografía se añadirán después de la presentación oficial.</p><div class="profile-badges"><span class="profile-badge">🔒 Biografía reservada</span><span class="profile-badge">🎤 Estilo por anunciar</span></div></div></div>
  <div class="profile-layout"><div class="profile-stat"><strong>—</strong><span>Posición actual</span></div><div class="profile-stat"><strong>—</strong><span>Puntos acumulados</span></div><div class="profile-stat"><strong>0</strong><span>Galas publicadas en esta ficha</span></div><div class="profile-stat"><strong>—</strong><span>Privilegio semanal</span></div></div>
