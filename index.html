@@ -894,7 +894,7 @@ function closePlayer(){profileBackdrop.classList.remove('open');document.body.st
 profileBackdrop.querySelector('.modal-close').addEventListener('click',closePlayer);
 profileBackdrop.addEventListener('click',e=>{if(e.target===profileBackdrop)closePlayer();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer();});
-document.querySelectorAll('.contestant-shadow[data-player]').forEach(card=>{
+document.querySelectorAll('.person[data-player]').forEach(card=>{
  card.addEventListener('click',()=>openPlayer(card.dataset.player));
  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPlayer(card.dataset.player);}});
 });
